@@ -245,9 +245,40 @@ Overall, the project demonstrates how first-order differential equations can be 
 
 ## Project Website
 
-I developed an HTML website to present the research question, dataset, mathematical model, analyses, visualizations, and conclusions.
+The findings of this project are presented on a publicly accessible HTML website developed using GitHub Pages.
 
-The website was generated using Python and the results from the analysis.
+**Website:** [View My Project Website](https://hossain-talib.github.io/living-room-temperature-ode/)
 
-The website URL will be added after publication through GitHub Pages.
+The website presents:
 
+- Research question and project overview
+- Dataset description
+- Mathematical model based on Newton's Law of Cooling
+- Two Python analyses
+- Three visualizations
+- Results and interpretation
+- Conclusion and limitations
+
+## Repository Structure
+
+The repository contains the following files:
+
+| File or Folder | Description |
+|---|---|
+| `README.md` | Project documentation, analyses, and findings |
+| `download_data.py` | Downloads the original UCI dataset |
+| `analysis.py` | Performs the mathematical analyses and generates the figures |
+| `website.py` | Generates the HTML website using the results |
+| `index.html` | Published HTML website |
+| `requirements.txt` | Required Python libraries |
+| `results.json` | Numerical results obtained from Python |
+| `figures/` | Three visualizations in PDF and PNG formats |
+| `RESULTS_EXPLANATION.md` | Additional explanations of the mathematical analyses |
+
+## Final Conclusion
+
+The ODE model achieved a slightly lower mean absolute error (MAE) than the no-change baseline, indicating a marginal improvement in predicting living room temperature over 10-minute intervals. However, the improvement was very small (approximately 0.085%), suggesting that the indoor–outdoor temperature difference alone has limited predictive value.
+
+Other factors, such as heating, occupancy, and thermal properties of the building, may also influence indoor temperature changes.
+
+Despite these limitations, the first-order model provides a useful starting point for understanding how differential equations can be applied to real-world temperature data.
