@@ -2,50 +2,11 @@
 
 ## Research Question
 
-Can Newton's Law of Cooling predict living room temperature changes over a 10-minute interval using outdoor temperature measurements?
+Can a first-order differential equation based on the difference between indoor and outdoor temperatures predict the living-room temperature ten minutes later?
 
 ## Project Overview
 
-The project aims to investigate whether a first-order differential equation ODE can be used to predict short-term indoor temperature changes using real building sensor measurements.
-
-## Connection to my Advanced Mathematics lessons
-
-The project is based on Chapter 3 and related WPO practice math that we learned.
-
-The mathematical model is based on "Newton's Law of Cooling" which is:
-
-**dT/dt = k(T_outside - T_inside)**
-
-Where:
-
-- T_inside is the indoor temperature.
-- T_outside is the outdoor temperature.
-- k is the temperature adjustment coefficient.
-- t represents time.
-
-## Planned Dataset
-
-The project will use the **UCI Appliances Energy Prediction Dataset**, containing measurements from a residential building in Belgium.
-
-Dataset source: https://archive.ics.uci.edu/dataset/374/appliances%2Benergy%2Bprediction
-
-The analysis will focus on only:
-
-- `date` — Measurement date and time
-- `T2` — Living room temperature
-- `T6` — Outdoor temperature on the north side of the building
-
-## Project Plan
-
-The following work is planned:
-
-1. Obtain and examine the temperature dataset.
-2. Analyze the relationship between indoor–outdoor temperature differences and indoor temperature changes.
-3. Apply Newton's Law of Cooling to predict short-term indoor temperature.
-4. Evaluate the predictions against actual measurements.
-5. Create at least two Python visualizations.
-6. Interpret the results and limitations.
-7. Publish the findings on an HTML website.
+This project investigates whether a first-order ordinary differential equation (ODE) can predict short-term indoor temperature changes using real building sensor measurements.
 
 ## Dataset
 
@@ -233,15 +194,11 @@ Additionally, indoor temperatures usually change very little over a short period
 
 ### Conclusion
 
-The results demonstrate that Newton's Law of Cooling can be applied to real building sensor data to predict short-term living room temperature changes.
+The ODE model achieved a slightly lower mean absolute error (MAE) than the no-change baseline, indicating a marginal improvement in predicting living room temperature over 10-minute intervals. However, the improvement was very small (approximately 0.085%), suggesting that the indoor–outdoor temperature difference alone has limited predictive value.
 
-However, the observed relationship between indoor–outdoor temperature difference and indoor temperature change was very weak.
+Other factors, such as heating, occupancy, and thermal properties of the building, may also influence indoor temperature changes.
 
-The model achieved a mean absolute error of approximately 0.073627°C, only slightly lower than the no-change baseline error of 0.073689°C.
-
-Therefore, the simple differential-equation model did not provide a substantial improvement in prediction accuracy.
-
-Overall, the project demonstrates how first-order differential equations can be applied to real-world data and how Python can be used to evaluate a mathematical model and understand its limitations.
+Despite these limitations, the first-order model provides a useful starting point for understanding how differential equations can be applied to real-world temperature data.
 
 ## Project Website
 
@@ -275,10 +232,32 @@ The repository contains the following files:
 | `figures/` | Three visualizations in PDF and PNG formats |
 | `RESULTS_EXPLANATION.md` | Additional explanations of the mathematical analyses |
 
-## Final Conclusion
+## How to Reproduce the Project
 
-The ODE model achieved a slightly lower mean absolute error (MAE) than the no-change baseline, indicating a marginal improvement in predicting living room temperature over 10-minute intervals. However, the improvement was very small (approximately 0.085%), suggesting that the indoor–outdoor temperature difference alone has limited predictive value.
+The project can be reproduced using Python 3.
 
-Other factors, such as heating, occupancy, and thermal properties of the building, may also influence indoor temperature changes.
+**Step 1:** Download or clone this GitHub repository.
 
-Despite these limitations, the first-order model provides a useful starting point for understanding how differential equations can be applied to real-world temperature data.
+**Step 2:** Open Command Prompt or a terminal in the project folder.
+
+**Step 3:** Install the required Python libraries:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+**Step 4:** Download the original dataset:
+
+```bash
+python download_data.py
+```
+
+**Step 5:** Run the mathematical analyses:
+
+```bash
+python analysis.py
+```
+
+The Python scripts calculate the numerical results, generate the visualizations in PDF and PNG formats, and create the HTML website using the results.
+
+The original dataset can be obtained from the UCI Machine Learning Repository through the provided download script.
