@@ -230,6 +230,7 @@ The repository contains the following files:
 | `requirements.txt` | Required Python libraries |
 | `results.json` | Numerical results obtained from Python |
 | `figures/` | Three visualizations in PDF and PNG formats |
+| `data/README.md` | Dataset source and access instructions |
 | `RESULTS_EXPLANATION.md` | Additional explanations of the mathematical analyses |
 
 ## How to Reproduce the Project
